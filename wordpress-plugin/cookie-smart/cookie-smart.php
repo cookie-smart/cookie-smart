@@ -3,7 +3,7 @@
  * Plugin Name:       Cookie Smart – GDPR Cookie Banner & Consent Mode v2
  * Plugin URI:        https://cookiesmart.it
  * Description:       Cookie banner with prior blocking of scripts and iframes, Google Consent Mode v2 and consent log, compliant with the GDPR. Requires a Cookie Smart account.
- * Version:           1.5.1
+ * Version:           1.5.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            PC Web Agency
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 
 final class Cookie_Smart_Plugin
 {
-    const VERSION = '1.5.1';
+    const VERSION = '1.5.2';
     const OPTION = 'cookie_smart_settings';
     const TRANSIENT = 'cookie_smart_remote_config';
     /** Ultima configurazione ricevuta: resta valida se il server non risponde. */
@@ -66,6 +66,14 @@ final class Cookie_Smart_Plugin
                 // Subito prima dell'avvio del buffer di WordPress (priorità 1000): lo tiene acceso anche se un altro plugin lo spegne
                 add_action('wp_before_include_template', [$this, 'keepTemplateBuffer'], 999);
             }
+            // SiteGround Optimizer («Combina JavaScript») unisce in un file in fondo alla pagina anche il
+            // loader e gli script bloccati (type="text/plain" con src), che così partono senza consenso:
+            // li escludiamo con i suoi filtri. Senza SiteGround Optimizer i filtri non fanno nulla.
+            add_filter('sgo_javascript_combine_excluded_external_paths', [$this, 'excludeFromCombine']);
+            add_filter('sgo_javascript_combine_excluded_internal_paths', [$this, 'excludeFromCombine']);
+            add_filter('sgo_javascript_combine_excluded_inline_content', function ($list) {
+                return array_merge((array) $list, ['cookiesmart:consent']);
+            });
         }
 
         // @github-only-start
@@ -364,6 +372,8 @@ final class Cookie_Smart_Plugin
             'data-no-defer' => '1',
             'data-cfasync' => 'false',
             'data-pagespeed-no-defer' => true,
+            'data-noptimize' => '1', // Autoptimize
+            'nowprocket' => true,    // WP Rocket, «Ritarda l'esecuzione JavaScript»
         ]);
 
         // Ponte verso la WP Consent API, se presente
@@ -375,6 +385,21 @@ final class Cookie_Smart_Plugin
             . '});',
             ['data-no-optimize' => '1', 'data-cfasync' => 'false']
         );
+    }
+
+    /**
+     * Indirizzi da non far combinare ai plugin di ottimizzazione: il loader (/api/c/, anche dalla CDN)
+     * e gli script dei pattern di blocco, che devono restare tag separati marcati dal plugin.
+     */
+    public function excludeFromCombine($paths): array
+    {
+        $cfg = $this->remoteConfig();
+        $patterns = array_column(is_array($cfg['blockPatterns'] ?? null) ? $cfg['blockPatterns'] : [], 'pattern');
+        $extra = array_filter(array_merge(['/api/c/'], $patterns), function ($p) {
+            return is_string($p) && $p !== '';
+        });
+
+        return array_values(array_unique(array_merge((array) $paths, $extra)));
     }
 
     public function filterScriptTag(string $tag, string $handle, string $src): string

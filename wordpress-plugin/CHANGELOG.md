@@ -2,6 +2,12 @@
 
 Novità del plugin WordPress di Cookie Smart. Le versioni sono scaricabili dalle [release](../../../releases).
 
+## 1.5.2
+
+- Works with SiteGround Optimizer "Combine JavaScript": the Cookie Smart loader and the scripts blocked until consent are no longer merged into the combined file (which moved the banner to the end of the page and ran blocked scripts without consent).
+- The loader is also excluded from WP Rocket "Delay JavaScript execution" and from Autoptimize.
+- Italian translation: "dashboard" is now "bacheca", as in the WordPress Italian glossary.
+
 ## 1.5.1
 
 - "Blocking in the theme" now also works with Elementor: Elementor turns off the WordPress template output buffer, so the plugin turns it back on right before the template, after WordPress has already decided how to load block styles (only the script and iframe blocking runs in it).
@@ -40,6 +46,10 @@ Novità del plugin WordPress di Cookie Smart. Le versioni sono scaricabili dalle
 - Dedicated menu with icon and the [cookie_smart_preferences] shortcode.
 
 == Upgrade Notice ==
+
+## 1.5.2
+
+Recommended if you use SiteGround Optimizer with "Combine JavaScript": the banner loads first again and blocked scripts wait for consent. Clear the optimizer cache after updating.
 
 ## 1.5.1
 

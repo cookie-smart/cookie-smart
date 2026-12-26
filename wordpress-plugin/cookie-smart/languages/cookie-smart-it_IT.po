@@ -40,7 +40,7 @@ msgstr "Crea l'account sul sito di Cookie Smart: 14 giorni di prova gratuita, se
 
 #: cookie-smart.php:190
 msgid "In the dashboard, add your website with its domain."
-msgstr "Nel pannello aggiungi il tuo sito con il suo dominio."
+msgstr "Nella bacheca aggiungi il tuo sito con il suo dominio."
 
 #: cookie-smart.php:191
 msgid "Copy the \"Site key\" from your website page and paste it below."
@@ -62,11 +62,11 @@ msgstr "Chiave del sito"
 #: cookie-smart.php:243
 #, php-format
 msgid "You can find it in the %s, on your website page."
-msgstr "La trovi nel %s, nella pagina del sito."
+msgstr "La trovi nella %s, alla pagina del sito."
 
 #: cookie-smart.php:244
 msgid "Cookie Smart dashboard"
-msgstr "pannello Cookie Smart"
+msgstr "bacheca di Cookie Smart"
 
 #: cookie-smart.php:249
 msgid "Blocking in the theme"
