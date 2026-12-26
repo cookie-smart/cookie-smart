@@ -2,6 +2,11 @@
 
 Novità del plugin WordPress di Cookie Smart. Le versioni sono scaricabili dalle [release](../../../releases).
 
+## 1.5.3
+
+- The plugin tells the Cookie Smart service which version is installed: the Cookie Smart dashboard shows when the plugin needs an update.
+- The plugin page suggests enabling WordPress auto-updates for Cookie Smart (one click).
+
 ## 1.5.2
 
 - Works with SiteGround Optimizer "Combine JavaScript": the Cookie Smart loader and the scripts blocked until consent are no longer merged into the combined file (which moved the banner to the end of the page and ran blocked scripts without consent).
@@ -46,6 +51,10 @@ Novità del plugin WordPress di Cookie Smart. Le versioni sono scaricabili dalle
 - Dedicated menu with icon and the [cookie_smart_preferences] shortcode.
 
 == Upgrade Notice ==
+
+## 1.5.3
+
+The Cookie Smart dashboard now tells you when the plugin needs an update. Includes the SiteGround Optimizer fix of 1.5.2.
 
 ## 1.5.2
 

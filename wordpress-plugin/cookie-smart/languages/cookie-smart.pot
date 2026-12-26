@@ -156,3 +156,11 @@ msgstr ""
 #: cookie-smart.php
 msgid "Cookie Smart – GDPR Cookie Banner & Consent Mode v2"
 msgstr ""
+
+#: cookie-smart.php
+msgid "Keep Cookie Smart up to date: new versions fix compatibility issues (for example with cache and optimization plugins) and improve the blocking of cookies before consent."
+msgstr ""
+
+#: cookie-smart.php
+msgid "Enable auto-updates"
+msgstr ""

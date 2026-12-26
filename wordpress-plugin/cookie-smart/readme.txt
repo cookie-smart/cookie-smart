@@ -4,7 +4,7 @@ Tags: cookie banner, gdpr, cookie consent, consent mode, cookies
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,7 +81,7 @@ The banner script is served by a European CDN that keeps working from its cache,
 This plugin connects your website to the Cookie Smart service, provided by PC Web Agency (Italy). The service is required: it provides the cookie banner, the list of services to block and the consent log. Nothing is sent until you enter your site key in the plugin settings.
 
 **1. Cookie Smart API (cookiesmart.it)** – configuration
-From your server, the plugin requests the configuration of your website (the services to block and the address of the banner script) from `https://cookiesmart.it/api/v1/sites/{site key}/config`. It sends only the site key. The request is made when you save the settings, when you open the plugin page and at most every 6 hours (every 10 minutes if the service did not answer).
+From your server, the plugin requests the configuration of your website (the services to block and the address of the banner script) from `https://cookiesmart.it/api/v1/sites/{site key}/config`. It sends only the site key and the plugin version (so that the service can tell you when an update is available). The request is made when you save the settings, when you open the plugin page and at most every 6 hours (every 10 minutes if the service did not answer).
 
 **2. Banner script (cdn.cookiesmart.it and cookiesmart.it)** – in your visitors' browsers
 Each page of your website loads the banner script from `https://cdn.cookiesmart.it` (bunny.net CDN, European servers) or from `https://cookiesmart.it`. Like any web request, it sends the visitor's IP address and browser information to the CDN and to Cookie Smart.
@@ -101,6 +101,10 @@ Cookie Smart privacy policy: https://cookiesmart.it/privacy-cookie-policy
 5. The consent log with filters and CSV export.
 
 == Changelog ==
+
+= 1.5.3 =
+* The plugin tells the Cookie Smart service which version is installed: the Cookie Smart dashboard shows when the plugin needs an update.
+* The plugin page suggests enabling WordPress auto-updates for Cookie Smart (one click).
 
 = 1.5.2 =
 * Works with SiteGround Optimizer "Combine JavaScript": the Cookie Smart loader and the scripts blocked until consent are no longer merged into the combined file (which moved the banner to the end of the page and ran blocked scripts without consent).
@@ -138,6 +142,9 @@ Cookie Smart privacy policy: https://cookiesmart.it/privacy-cookie-policy
 * Dedicated menu with icon and the [cookie_smart_preferences] shortcode.
 
 == Upgrade Notice ==
+
+= 1.5.3 =
+The Cookie Smart dashboard now tells you when the plugin needs an update. Includes the SiteGround Optimizer fix of 1.5.2.
 
 = 1.5.2 =
 Recommended if you use SiteGround Optimizer with "Combine JavaScript": the banner loads first again and blocked scripts wait for consent. Clear the optimizer cache after updating.

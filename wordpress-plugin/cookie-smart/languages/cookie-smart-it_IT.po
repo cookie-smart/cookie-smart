@@ -131,3 +131,11 @@ msgstr "Banner cookie con blocco preventivo di script e iframe, Google Consent M
 #: cookie-smart.php
 msgid "Cookie Smart – GDPR Cookie Banner & Consent Mode v2"
 msgstr "Cookie Smart – Banner cookie GDPR e Consent Mode v2"
+
+#: cookie-smart.php
+msgid "Keep Cookie Smart up to date: new versions fix compatibility issues (for example with cache and optimization plugins) and improve the blocking of cookies before consent."
+msgstr "Tieni aggiornato Cookie Smart: le nuove versioni correggono problemi di compatibilità (ad esempio con i plugin di cache e ottimizzazione) e migliorano il blocco dei cookie prima del consenso."
+
+#: cookie-smart.php
+msgid "Enable auto-updates"
+msgstr "Abilita aggiornamenti automatici"

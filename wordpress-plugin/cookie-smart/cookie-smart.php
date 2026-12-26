@@ -3,7 +3,7 @@
  * Plugin Name:       Cookie Smart – GDPR Cookie Banner & Consent Mode v2
  * Plugin URI:        https://cookiesmart.it
  * Description:       Cookie banner with prior blocking of scripts and iframes, Google Consent Mode v2 and consent log, compliant with the GDPR. Requires a Cookie Smart account.
- * Version:           1.5.2
+ * Version:           1.5.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            PC Web Agency
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 
 final class Cookie_Smart_Plugin
 {
-    const VERSION = '1.5.2';
+    const VERSION = '1.5.3';
     const OPTION = 'cookie_smart_settings';
     const TRANSIENT = 'cookie_smart_remote_config';
     /** Ultima configurazione ricevuta: resta valida se il server non risponde. */
@@ -225,6 +225,32 @@ final class Cookie_Smart_Plugin
         ]);
     }
 
+    /**
+     * Invito ad attivare gli aggiornamenti automatici di WordPress per questo plugin (solo in questa pagina):
+     * le versioni nuove correggono compatibilità e blocco preventivo, meglio non restare indietro.
+     */
+    private function renderAutoUpdateNotice(): void
+    {
+        if (!current_user_can('update_plugins') || !function_exists('wp_is_auto_update_enabled_for_type')
+            || !wp_is_auto_update_enabled_for_type('plugin')) {
+            return;
+        }
+
+        $file = plugin_basename(__FILE__);
+        if (in_array($file, (array) get_site_option('auto_update_plugins', []), true)) {
+            return;
+        }
+
+        // Stesso collegamento di «Abilita aggiornamenti automatici» nella pagina Plugin
+        $url = wp_nonce_url(admin_url('plugins.php?action=enable-auto-update&plugin=' . rawurlencode($file)), 'updates');
+        ?>
+        <div class="notice notice-info inline" style="margin:16px 0">
+            <p><?php esc_html_e('Keep Cookie Smart up to date: new versions fix compatibility issues (for example with cache and optimization plugins) and improve the blocking of cookies before consent.', 'cookie-smart'); ?>
+                <a href="<?php echo esc_url($url); ?>"><strong><?php esc_html_e('Enable auto-updates', 'cookie-smart'); ?></strong></a></p>
+        </div>
+        <?php
+    }
+
     public function renderSettingsPage(): void
     {
         if (!current_user_can('manage_options')) {
@@ -241,6 +267,7 @@ final class Cookie_Smart_Plugin
                 Cookie Smart
             </h1>
             <?php if (!$this->isConfigured()) { $this->renderSetupGuide(); } ?>
+            <?php $this->renderAutoUpdateNotice(); ?>
             <form method="post" action="options.php">
                 <?php settings_fields('cookie_smart'); ?>
                 <table class="form-table" role="presentation">
@@ -325,7 +352,11 @@ final class Cookie_Smart_Plugin
         }
 
         $url = $this->serverUrl() . '/api/v1/sites/' . rawurlencode($this->settings()['site_key']) . '/config';
-        $res = wp_remote_get($url, ['timeout' => 5, 'headers' => ['Accept' => 'application/json']]);
+        // X-CookieSmart-Plugin: il servizio sa quale versione è installata e può avvisare quando va aggiornata
+        $res = wp_remote_get($url, ['timeout' => 5, 'headers' => [
+            'Accept' => 'application/json',
+            'X-CookieSmart-Plugin' => 'wordpress/' . self::VERSION,
+        ]]);
 
         $data = null;
         if (!is_wp_error($res) && wp_remote_retrieve_response_code($res) === 200) {
