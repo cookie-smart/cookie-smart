@@ -50,7 +50,7 @@ class CookieSmart extends Module
     {
         $this->name = 'cookiesmart';
         $this->tab = 'front_office_features';
-        $this->version = '1.5.0';
+        $this->version = '1.5.1';
         $this->author = 'PC Web Agency';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.1.0', 'max' => _PS_VERSION_];
@@ -282,7 +282,11 @@ class CookieSmart extends Module
         }
 
         $url = $this->serverUrl() . '/api/v1/sites/' . rawurlencode(Configuration::get(self::CONF_KEY)) . '/config';
-        $context = stream_context_create(['http' => ['timeout' => 5, 'header' => "Accept: application/json\r\n"]]);
+        // X-CookieSmart-Plugin: the service knows which version is installed and can tell when to update
+        $context = stream_context_create(['http' => [
+            'timeout' => 5,
+            'header' => "Accept: application/json\r\nX-CookieSmart-Plugin: prestashop/" . $this->version . "\r\n",
+        ]]);
         $body = Tools::file_get_contents($url, false, $context, 5);
         $data = $body ? json_decode($body, true) : null;
 

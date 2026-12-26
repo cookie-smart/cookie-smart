@@ -2,6 +2,10 @@
 
 Novità del modulo PrestaShop di Cookie Smart. Le versioni sono scaricabili dalle [release](../../../releases).
 
+## 1.5.1
+
+- Il modulo comunica al servizio Cookie Smart la versione installata: il pannello di Cookie Smart avvisa quando c'è un aggiornamento da installare.
+
 ## 1.5.0
 
 - Dichiarazione dei cookie: scrivendo `[cookiesmart_declaration]` nella pagina CMS della cookie policy, il banner ci mostra l'elenco aggiornato dei cookie e dei servizi per categoria, la data dell'ultima scansione e il consenso del visitatore, con il pulsante per modificare le preferenze. Istruzioni nella pagina di configurazione del modulo.
